@@ -1,0 +1,101 @@
+{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+    background-color: #F5F5F5;
+    font-family: "Times New Roman", "Noto Serif", serif;
+}
+
+/* Khung bao bài thơ */
+.khung-tho {
+    width: 640px;
+    max-width: 100%;
+    padding: 24px;
+    text-align: center;
+    background-color: #FFFDE7;
+    border: 1px solid #9E9E9E;
+}
+
+/* Dải băng tiêu đề */
+.khung-tho h1 {
+    margin: 0 0 20px;
+    padding: 6px 0;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #D40000;
+    background-color: #FFD9E6;
+}
+
+/* Định dạng chung cho khổ thơ */
+.khung-tho p {
+    margin: 0;
+    line-height: 1.7;
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* Khổ 1 và khổ 3 */
+.kho-xanh {
+    color: #0033CC;
+}
+
+/* Khổ 2 */
+.kho-do {
+    color: #D40000;
+}
+
+/* Kẻ ngang giữa các khổ */
+.khung-tho hr {
+    width: 55%;
+    margin: 20px auto;
+    border: none;
+    border-top: 2px solid #0033CC;
+}
++36
+-0
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bốn Mùa - Bài 01</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <article class="khung-tho">
+        <h1>BỐN MÙA</h1>
+
+        <p class="kho-xanh">
+            Xuân về hoa nở khắp trời<br>
+            Hạ sang nắng cháy rạng ngời phố quen<br>
+            Thu về lá rụng bên thềm
+        </p>
+
+        <hr>
+
+        <p class="kho-do">
+            Đông sang gió lạnh bên em đợi chờ<br>
+            Bốn mùa là bốn giấc mơ<br>
+            Thời gian đi mãi ta chờ đợi ai
+        </p>
+
+        <hr>
+
+        <p class="kho-xanh">
+            Một năm rồi lại một năm<br>
+            Vẫn còn câu hát thì thầm quê hương<br>
+            Chờ xuân nắng mới soi đường
+        </p>
+    </article>
+</body>
+</html>
