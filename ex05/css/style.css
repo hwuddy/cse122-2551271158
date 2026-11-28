@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #fdf5f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+}
+
+.ho-so {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 28px 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(194, 24, 91, .12);
+}
+
+h1 {
+    margin: 0 0 22px;
+    font-size: 26px;
+    color: #C2185B;
+    text-align: center;
+}
+
+.bo-cuc-2-cot {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+}
+
+.cot-trai img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+h2.nhan-muc {
+    display: inline-block;
+    margin: 14px 0 8px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+    background: #FFC0CB;
+    border-radius: 3px;
+}
+
+.cot-phai h2.nhan-muc:first-child {
+    margin-top: 0;
+}
+
+ul.ds-vuong {
+    margin: 0;
+    padding-left: 26px;
+    line-height: 1.9;
+    list-style-type: square;
+}
+
+ul.ds-tron {
+    margin: 0;
+    padding-left: 26px;
+    line-height: 1.9;
+    list-style-type: circle;
+}
+
+p.ban-quyen {
+    margin: 22px 0 0;
+    color: #0000EE;
+    text-decoration: underline;
+    text-align: center;
+}
