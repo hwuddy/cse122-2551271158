@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    padding: 24px 12px 40px;
+    background: #FAF3E0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #E65100;
+    text-align: center;
+}
+
+.bocuc {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cot-trai img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+thead th {
+    padding: 9px 12px;
+    background: #E65100;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-align: left;
+}
+
+th.stt,
+td.stt {
+    width: 60px;
+    text-align: center;
+}
+
+tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #E0D6C2;
+    text-align: left;
+}
+
+tbody tr:nth-child(odd) td {
+    background: #FFFFFF;
+}
+
+tbody tr:nth-child(even) td {
+    background: #FDF8EF;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
