@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    padding: 32px 16px 48px;
+    background: #F4F1F2;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+}
+
+.khung-km {
+    width: 860px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dai-chinh {
+    padding: 14px;
+    background: #C8102E;
+    text-align: center;
+}
+
+.dai-chinh h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.daiphu {
+    padding: 7px;
+    background: #FBE3E8;
+    color: #C8102E;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: .5px;
+}
+
+.than-bai {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.cot {
+    padding: 20px 24px 28px;
+}
+
+.cot-trai {
+    border-right: 1px solid #E3D6DA;
+}
+
+.cot::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.anh-km {
+    float: right;
+    width: 46%;
+    margin: 0 0 12px 16px;
+    border-radius: 6px;
+}
+
+.danh-sach {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.danh-sach > li {
+    margin: 0 0 14px;
+    padding-left: 24px;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: justify;
+}
+
+.danh-sach > li::before {
+    content: "\25A1";
+    float: left;
+    margin: 0 0 0 -24px;
+    color: #C8102E;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.dieu-khoan {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    counter-reset: item;
+}
+
+.dieu-khoan > li {
+    margin: 0 0 6px;
+    padding-left: 26px;
+    counter-increment: item;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: justify;
+}
+
+.dieu-khoan > li::before {
+    float: left;
+    margin-left: -26px;
+    color: #C8102E;
+    font-weight: 600;
+}
+
+ol.dieu-khoan > li::before {
+    content: "(" counter(item) ")";
+}
+
+ul.dieu-khoan > li::before {
+    content: "\2022";
+}
