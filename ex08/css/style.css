@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    padding: 24px 12px 48px;
+    background: #EAF2FA;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+    line-height: 1.55;
+}
+
+.bocuc {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+        "dau  dau"
+        "trai phai";
+    gap: 20px;
+    align-items: start;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.dau-trang {
+    grid-area: dau;
+    text-align: center;
+}
+
+.dau-trang h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    color: #1668C1;
+}
+
+.mo-dau {
+    margin: 0;
+    font-size: 14px;
+    color: #546E7A;
+}
+
+.menu-trai {
+    grid-area: trai;
+    position: sticky;
+    top: 16px;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #C9DCF0;
+    border-radius: 6px;
+}
+
+.menu-trai h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #1668C1;
+}
+
+.menu-trai ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-trai li + li {
+    margin-top: 6px;
+}
+
+.menu-trai a {
+    display: block;
+    padding: 7px 10px;
+    border-left: 4px solid #1668C1;
+    background: #F4F9FF;
+    color: #1668C1;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.menu-trai a:hover,
+.menu-trai a:focus {
+    background: #1668C1;
+    color: #FFFFFF;
+}
+
+.noi-dung {
+    grid-area: phai;
+    min-width: 0;
+}
+
+.chuyen-muc {
+    margin-bottom: 26px;
+}
+
+.ten-muc {
+    margin: 0;
+    padding: 9px 14px;
+    background: #1668C1;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.bai-viet {
+    display: flow-root;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F2;
+    border-top: none;
+}
+
+.bai-viet img {
+    float: right;
+    width: 140px;
+    height: auto;
+    margin: 0 0 10px 16px;
+    border: 1px solid #DCE7F2;
+    border-radius: 4px;
+}
+
+.bai-viet h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.bai-viet h3 a {
+    color: #1668C1;
+    text-decoration: none;
+}
+
+.bai-viet h3 a:hover,
+.bai-viet h3 a:focus {
+    text-decoration: underline;
+}
+
+.bai-viet p {
+    margin: 0;
+    font-size: 14.5px;
+    text-align: justify;
+}
+
+.len-dau {
+    margin: 0;
+    padding: 6px 14px;
+    background: #F4F9FF;
+    border: 1px solid #DCE7F2;
+    border-top: none;
+    text-align: right;
+    font-size: 13.5px;
+}
+
+.len-dau a {
+    color: #1668C1;
+}
+
+@media (max-width: 720px) {
+    .bocuc {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "dau"
+            "trai"
+            "phai";
+    }
+
+    .menu-trai {
+        position: static;
+    }
+}
