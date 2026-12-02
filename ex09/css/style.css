@@ -1,0 +1,201 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef2f8;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* Khung CV: 2 cột 280px + 1fr */
+.the-cv {
+  width: 860px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(21, 101, 192, 0.18);
+}
+
+/* ===== Cột trái ===== */
+.cot-trai {
+  background: linear-gradient(180deg, #1565C0, #0d3f7a);
+  color: #fff;
+  padding: 32px 24px;
+}
+
+.teo-nhan {
+  text-align: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 16px;
+  background: #fff;
+  color: #1565C0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.teo-nhan h1 {
+  font-size: 24px;
+  letter-spacing: 0.5px;
+}
+
+.chuc-danh {
+  margin-top: 6px;
+  font-size: 15px;
+  opacity: 0.95;
+}
+
+.khoi {
+  margin-top: 2px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.lien-he {
+  margin-top: 24px;
+}
+
+.lien-he h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+.lien-he ul {
+  list-style: none;
+}
+
+.lien-he li {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.nhan {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
+}
+
+.lien-he address {
+  font-style: normal;
+}
+
+.lien-he a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.5);
+}
+
+.lien-he a:hover {
+  border-bottom-style: solid;
+}
+
+/* ===== Cột phải ===== */
+.cot-phai {
+  padding: 32px 34px;
+}
+
+.cot-phai section + section {
+  margin-top: 26px;
+}
+
+.cot-phai h3 {
+  color: #1565C0;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #e3ebf5;
+}
+
+.cot-phai p {
+  line-height: 1.7;
+}
+
+/* Thẻ kỹ năng */
+.chip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip li {
+  background: #e8f1fb;
+  color: #1565C0;
+  font-size: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #cfe1f6;
+}
+
+/* Học vấn */
+.hoc-van ul {
+  list-style: none;
+}
+
+.hoc-van li {
+  line-height: 1.6;
+}
+
+.hoc-van .nam {
+  display: block;
+  font-size: 13px;
+  color: #7a8699;
+}
+
+.hoc-van strong {
+  font-size: 16px;
+  color: #223047;
+}
+
+.hoc-van .nganh {
+  display: block;
+  font-size: 14px;
+  color: #55606f;
+}
+
+/* Liên kết */
+.ket-noi nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ket-noi a {
+  color: #1565C0;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.ket-noi a:hover {
+  text-decoration: underline;
+}
+
+.ket-noi span {
+  color: #b3c0d4;
+}
