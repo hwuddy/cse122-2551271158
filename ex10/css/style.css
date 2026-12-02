@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef2f8;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* Khung biểu mẫu: 660px, bo góc, đổ bóng */
+.the-form {
+  width: 660px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.18);
+}
+
+/* ===== Đầu thẻ form ===== */
+.the-form header {
+  background: #0f766e;
+  color: #ffffff;
+  padding: 20px 26px;
+}
+
+.the-form header h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.the-form header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ===== Thân form ===== */
+.the-form form {
+  padding: 26px;
+}
+
+/* Hàng 2 cột ngang nhau */
+.dong2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Ô nhập: nhãn + điều khiển */
+.ot-nhap {
+  margin-bottom: 16px;
+}
+
+.ot-nhap label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.ot-nhap input,
+.ot-nhap select,
+.ot-nhap textarea {
+  width: 100%;
+  font: inherit;
+  color: #333;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ot-nhap textarea {
+  resize: vertical;
+}
+
+/* Hàng 4: hộp kiểm + nhãn */
+.dong-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dong-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f766e;
+}
+
+.dong-check label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+}
+
+/* Hàng 5: nút bấm */
+.dong-nut {
+  display: flex;
+  gap: 12px;
+}
+
+.dong-nut button {
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dong-nut button[type="submit"] {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.dong-nut button[type="reset"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.dong-nut button:hover {
+  filter: brightness(0.94);
+}

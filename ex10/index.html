@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ với chúng tôi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <article class="the-form">
+
+    <header>
+      <h1>Liên hệ với chúng tôi</h1>
+      <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+    </header>
+
+    <form action="#" method="post">
+
+      <!-- Hàng 1: Họ và tên | Email -->
+      <div class="dong2-cot">
+        <div class="ot-nhap">
+          <label for="ho-ten">Họ và tên</label>
+          <input type="text" id="ho-ten" name="ho-ten" required>
+        </div>
+        <div class="ot-nhap">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Số điện thoại | Chủ đề -->
+      <div class="dong2-cot">
+        <div class="ot-nhap">
+          <label for="so-dien-thoai">Số điện thoại</label>
+          <input type="tel" id="so-dien-thoai" name="so-dien-thoai">
+        </div>
+        <div class="ot-nhap">
+          <label for="chu-de">Chủ đề</label>
+          <select id="chu-de" name="chu-de">
+            <option value="khoa-hoc">Hỏi về khoá học</option>
+            <option value="ky-thuat">Hỗ trợ kỹ thuật</option>
+            <option value="khac">Khác</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hàng 3: Nội dung -->
+      <div class="ot-nhap">
+        <label for="noi-dung">Nội dung</label>
+        <textarea id="noi-dung" name="noi-dung" rows="4" required></textarea>
+      </div>
+
+      <!-- Hàng 4: Đồng ý nhận email -->
+      <p class="dong-check">
+        <input type="checkbox" id="nhan-email" name="nhan-email">
+        <label for="nhan-email">Tôi đồng ý nhận email phản hồi.</label>
+      </p>
+
+      <!-- Hàng 5: Nút bấm -->
+      <div class="dong-nut">
+        <button type="submit">Gửi liên hệ</button>
+        <button type="reset">Nhập lại</button>
+      </div>
+
+    </form>
+
+  </article>
+</body>
+</html>
