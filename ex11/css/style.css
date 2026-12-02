@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Nền trang tối, chữ sáng */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 40px 0;
+}
+
+/* Khung thư viện ảnh: 1000px, căn giữa */
+.thu-vien {
+  width: 1000px;
+  margin: 0 auto;
+}
+
+.mo-dau {
+  margin-bottom: 26px;
+}
+
+.mo-dau h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+/* Mô tả phụ màu xám xanh */
+.mo-dau p {
+  font-size: 15px;
+  color: #94a3b8;
+}
+
+/* Lưới 6 ảnh: 3 cột bằng nhau */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Xóa lề 40px mặc định của thẻ figure */
+.luoi-anh figure {
+  background: #1e293b;
+  border-radius: 10px;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Ảnh cao đúng 170px, cắt đều, không méo hình */
+.luoi-anh figure img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.luoi-anh figcaption {
+  padding: 12px 14px 14px;
+}
+
+.luoi-anh figcaption strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.luoi-anh figcaption p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
