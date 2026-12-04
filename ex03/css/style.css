@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới</title>
     <style>
-        /* Thiết lập cơ bản cho trang */
+
         * {
             box-sizing: border-box;
         }
 
-        /* 1. Nền toàn trang chuyển sắc xanh biển */
         body {
             font-family: Arial, Helvetica, sans-serif;
             background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
@@ -22,7 +21,6 @@
             align-items: flex-start;
         }
 
-        /* 2. Khung bài viết */
         .bai-viet {
             max-width: 820px;
             width: 100%;
@@ -32,10 +30,9 @@
             box-shadow: 0 12px 28px rgba(10, 92, 138, 0.35);
             line-height: 1.7;
             color: #222222;
-            overflow: hidden; /* Đảm bảo khung ôm trọn phần tử float bên trong */
+            overflow: hidden;
         }
 
-        /* Tiêu đề căn giữa màu xanh biển đậm */
         .bai-viet h1 {
             color: #0b3d5c;
             font-size: 26px;
@@ -44,7 +41,6 @@
             margin-bottom: 22px;
         }
 
-        /* 3. Đoạn mở đầu (Sapo) */
         p.sapo {
             background-color: #0b3d5c;
             color: #FFFFFF;
@@ -55,7 +51,6 @@
             margin-bottom: 22px;
         }
 
-        /* 5. Ảnh Vịnh Hạ Long nổi bên phải cạnh hai đoạn thân bài */
         .anh-halong {
             width: 280px;
             height: auto;
@@ -66,7 +61,6 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
         }
 
-        /* 4. Hai đoạn thân bài căn đều hai bên */
         p.than-bai {
             text-align: justify;
             font-size: 16px;
@@ -78,7 +72,6 @@
             margin-bottom: 0;
         }
 
-        /* Chữ cái đầu tiên phóng to kiểu drop-cap báo chí */
         p.than-bai::first-letter {
             color: #0b3d5c;
             font-size: 3rem;
@@ -88,7 +81,6 @@
             padding: 0.1rem 0.4rem 0 0;
         }
 
-        /* Tối ưu hiển thị trên màn hình nhỏ */
         @media (max-width: 640px) {
             .bai-viet {
                 padding: 20px;
