@@ -1,99 +1,48 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hành trình Trung Hoa - Công ty du lịch Hoàn Mỹ</title>
-    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    background: #f4efe4;
+    padding: 40px 16px;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 30px 15px;
-            display: flex;
-            justify-content: center;
-        }
+article.banner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 36px;
+    background: linear-gradient(160deg, #C9A227, #A8861B);
+    color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
 
-        .banner {
-            max-width: 820px;
-            width: 100%;
-            background: linear-gradient(160deg, #C9A227, #A8861B);
-            color: #FFFFFF;
-            padding: 28px 36px;
-            border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            line-height: 1.65;
-            overflow: hidden; 
-        }
+article.banner h1 {
+    font-size: 26px;
+    color: #FFFFFF;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
 
-        .banner h1 {
-            color: #FFFFFF;
-            font-size: 26px;
-            text-align: center;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-            margin-top: 0;
-            margin-bottom: 22px;
-            font-style: italic;
-        }
+img.anhnoi {
+    float: right;
+    width: 260px;
+    margin: 0 0 14px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+}
 
-        .anhnoi {
-            width: 260px;
-            height: auto;
-            float: right;
-            border: 3px solid rgba(255, 255, 255, 0.85);
-            margin: 0 0 14px 18px;
-            border-radius: 4px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-        }
+article.banner p {
+    text-align: justify;
+    margin-bottom: 14px;
+}
 
-        .banner p {
-            text-align: justify;
-            font-size: 16px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-
-        .banner p:last-child {
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 600px) {
-            .banner {
-                padding: 20px;
-            }
-            .anhnoi {
-                float: none;
-                display: block;
-                width: 100%;
-                margin: 0 0 16px 0;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <article class="banner">
-        <h1>“Bất đáo Trường Thành phi hảo hán”…</h1>
-        
-        <img src="images/greatwall.jpg" alt="Vạn Lý Trường Thành" class="anhnoi">
-        
-        <p>
-            Công ty du lịch Hoàn Mỹ giới thiệu hành trình khám phá Trung Hoa: chinh phục Vạn Lý Trường Thành, ghé Thập Tam Lăng, tham quan Cung Điện Mùa Hè – nơi Từ Hy Thái Hậu cho “đào hồ, đắp núi, xây chùa”.
-        </p>
-        
-        <p>
-            Du khách còn được dạo quảng trường Thiên An Môn, chiêm ngưỡng Cố Cung, thưởng thức vịt quay Bắc Kinh. Tiếp đó là Thượng Hải với vườn Dự Viên và khu lầu Vạn Quốc bên bến sông Hoàng Phố.
-        </p>
-        
-        <p>
-            Hành trình khép lại ở Hàng Châu – nơi có sự tích “cầu gãy mà không gãy” gắn với chuyện Lương Sơn Bá – Chúc Anh Đài, cùng thiên đường mua sắm ngọc trai quý hiếm.
-        </p>
-    </article>
-
-</body>
-</html>
+article.banner p:last-child {
+    margin-bottom: 0;
+}
