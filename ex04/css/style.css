@@ -1,72 +1,115 @@
-body {
-    margin: 0;
-    padding: 24px 12px;
-    background: #f5f8fc;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #263238;
-    line-height: 1.7;
-}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đà Nẵng – Thành phố đáng sống</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-.bai-viet {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 24px 28px 32px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 2px 14px rgba(21, 101, 192, .12);
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef5fc;
+            margin: 0;
+            padding: 36px 16px;
+            display: flex;
+            justify-content: center;
+        }
 
-h1 {
-    margin: 0;
-    font-size: 26px;
-    color: #1565C0;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-}
+        .bai-viet {
+            max-width: 820px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 28px 32px;
+            box-shadow: 0 10px 25px rgba(21, 101, 192, 0.15);
+            line-height: 1.7;
+            color: #222222;
+        }
 
-h1 span {
-    display: block;
-    font-size: 0.7em;
-    font-weight: normal;
-    letter-spacing: .12em;
-    margin-top: 4px;
-}
+        .bai-viet h1 {
+            color: #1565C0;
+            font-size: 26px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
 
-img.anhbanner {
-    display: block;
-    width: 100%;
-    max-height: 280px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin: 16px 0;
-}
+        .bai-viet h1 span {
+            display: block;
+            font-size: 0.7em;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
 
-.dai-tieu-de {
-    background: #1565C0;
-    color: #ffffff;
-    text-align: right;
-    font-size: 18px;
-    font-weight: 600;
-    margin: 22px 0;
-    padding: 8px 14px;
-    border-radius: 4px;
-}
+        .anhbanner {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 16px 0;
+            display: block;
+        }
 
-p {
-    margin: 0 0 18px;
-    text-align: justify;
-}
+        .bai-viet p {
+            text-align: justify;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
 
-p::first-letter {
-    color: #C62828;
-    font-size: 3rem;
-    font-weight: bold;
-    float: left;
-    line-height: 0.85;
-    padding: 0.1rem 0.35rem 0 0;
-}
+        .bai-viet p::first-letter {
+            color: #C62828;
+            font-size: 3rem;
+            font-weight: bold;
+            float: left;
+            line-height: 0.85;
+            padding: 0.1rem 0.35rem 0 0;
+        }
 
-p strong {
-    color: #1565C0;
-}
+        .tieu-de-phu {
+            background-color: #1565C0;
+            color: #ffffff;
+            text-align: right;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin: 18px 0;
+        }
+
+        @media (max-width: 600px) {
+            .bai-viet {
+                padding: 20px;
+            }
+
+            .bai-viet h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="bai-viet">
+        <h1>Đà Nẵng<span>Thành phố đáng sống</span></h1>
+
+        <img src="images/da-nang.jpg" alt="Toàn cảnh Đà Nẵng" class="anhbanner">
+
+        <p>
+            Đà Nẵng nằm bên bờ sông Hàn, nổi bật với những cây cầu độc đáo như Cầu Rồng phun lửa và nước, Cầu Sông Hàn quay giữa đêm. Thành phố còn có <strong>Bà Nà Hills</strong> trên núi cao và <strong>bán đảo Sơn Trà</strong> xanh mát.
+        </p>
+
+        <div class="tieu-de-phu">Cầu Rồng – biểu tượng sông Hàn</div>
+
+        <p>
+            Mỗi tối cuối tuần, người dân và du khách lại tụ tập hai bên bờ sông để xem Cầu Rồng phun lửa. Ẩm thực miền Trung với mì Quảng, bánh xèo, hải sản tươi ngon càng làm nên sức hút của thành phố đáng sống nhất Việt Nam.
+        </p>
+    </article>
+
+</body>
+</html>
