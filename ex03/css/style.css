@@ -1,119 +1,127 @@
-* {
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới</title>
+    <style>
+        /* Thiết lập cơ bản cho trang */
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
-  background-attachment: fixed;
-  font-family: "Segoe UI", "Times New Roman", Arial, sans-serif;
-  line-height: 1.7;
-  color: #23303a;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 40px 16px;
-}
+        /* 1. Nền toàn trang chuyển sắc xanh biển */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
+            min-height: 100vh;
+            margin: 0;
+            padding: 36px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
 
-.bai-viet {
-  width: 820px;
-  max-width: 100%;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 10px;
-  padding: 28px;
-  box-shadow: 0 18px 45px rgba(4, 38, 61, 0.45);
-}
+        /* 2. Khung bài viết */
+        .bai-viet {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 12px 28px rgba(10, 92, 138, 0.35);
+            line-height: 1.7;
+            color: #222222;
+            overflow: hidden; /* Đảm bảo khung ôm trọn phần tử float bên trong */
+        }
 
-.tieu-de {
-  text-align: center;
-  color: #0b3d5c;
-  font-size: 2.1rem;
-  margin: 0 0 6px;
-  letter-spacing: 0.5px;
-}
+        /* Tiêu đề căn giữa màu xanh biển đậm */
+        .bai-viet h1 {
+            color: #0b3d5c;
+            font-size: 26px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
 
-.chu-de {
-  text-align: center;
-  color: #4b7d99;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 0 0 22px;
-}
+        /* 3. Đoạn mở đầu (Sapo) */
+        p.sapo {
+            background-color: #0b3d5c;
+            color: #FFFFFF;
+            font-style: italic;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
 
-.sapo {
-  background: #0b3d5c;
-  color: #ffffff;
-  font-style: italic;
-  padding: 14px 18px;
-  border-radius: 6px;
-  margin: 0 0 24px;
-  font-size: 1.05rem;
-}
+        /* 5. Ảnh Vịnh Hạ Long nổi bên phải cạnh hai đoạn thân bài */
+        .anh-halong {
+            width: 280px;
+            height: auto;
+            float: right;
+            border: 3px solid #0b3d5c;
+            border-radius: 6px;
+            margin: 4px 0 14px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
 
-.phan-thai {
-  overflow: auto;
-}
+        /* 4. Hai đoạn thân bài căn đều hai bên */
+        p.than-bai {
+            text-align: justify;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
 
-.anh-di-san {
-  float: right;
-  width: 300px;
-  margin: 0 0 16px 24px;
-  padding: 0;
-}
+        p.than-bai:last-child {
+            margin-bottom: 0;
+        }
 
-.anh-di-san img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(11, 61, 92, 0.35);
-}
+        /* Chữ cái đầu tiên phóng to kiểu drop-cap báo chí */
+        p.than-bai::first-letter {
+            color: #0b3d5c;
+            font-size: 3rem;
+            font-weight: bold;
+            float: left;
+            line-height: 0.85;
+            padding: 0.1rem 0.4rem 0 0;
+        }
 
-.anh-di-san figcaption {
-  margin-top: 8px;
-  font-size: 0.85rem;
-  font-style: italic;
-  color: #5b7787;
-  text-align: center;
-}
+        /* Tối ưu hiển thị trên màn hình nhỏ */
+        @media (max-width: 640px) {
+            .bai-viet {
+                padding: 20px;
+            }
 
-.than-bai {
-  text-align: justify;
-  margin: 0 0 18px;
-}
+            .anh-halong {
+                float: none;
+                display: block;
+                width: 100%;
+                margin: 0 0 16px 0;
+            }
+        }
+    </style>
+</head>
+<body>
 
-.than-bai::first-letter {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #0b3d5c;
-  float: left;
-  line-height: 0.85;
-  padding: 0.1rem 0.4rem 0 0;
-}
+    <article class="bai-viet">
+        <h1>Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới</h1>
 
-.thong-tin {
-  clear: both;
-  border-top: 1px dashed #a9c6d6;
-  padding-top: 14px;
-  margin-top: 6px;
-}
+        <p class="sapo">
+            Vịnh Hạ Long thuộc tỉnh Quảng Ninh, nổi tiếng với gần 2.000 hòn đảo đá vôi lớn nhỏ, được UNESCO công nhận là Di sản thiên nhiên thế giới.
+        </p>
 
-.thong-tin h2 {
-  color: #0b3d5c;
-  font-size: 1.15rem;
-  margin: 0 0 10px;
-}
+        <img src="images/vinh-ha-long.jpg" alt="Vịnh Hạ Long" class="anh-halong">
 
-.thong-tin ul {
-  margin: 0;
-  padding-left: 20px;
-}
+        <p class="than-bai">
+            Vịnh trải rộng trên vùng biển Đông Bắc, nơi những đảo đá muôn hình dáng nổi trên mặt nước xanh ngọc. Du khách có thể ngủ đêm trên du thuyền, chèo kayak xuyên hang, ngắm bình minh từ đảo Titop hay khám phá hang Sửng Sốt huyền ảo.
+        </p>
 
-footer {
-  text-align: center;
-  font-size: 0.85rem;
-  color: #4b7d99;
-  margin-top: 18px;
-}
+        <p class="than-bai">
+            Hải sản Hạ Long phong phú, con người thân thiện, cảnh sắc bốn mùa đều đẹp — đây là điểm đến không thể bỏ lỡ của du khách trong và ngoài nước.
+        </p>
+    </article>
+
+</body>
+</html>
