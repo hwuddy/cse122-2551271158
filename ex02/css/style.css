@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hành trình Trung Hoa - Công ty du lịch Hoàn Mỹ</title>
     <style>
-        /* Thiết lập cơ bản cho trang */
+
         * {
             box-sizing: border-box;
         }
@@ -19,7 +19,6 @@
             justify-content: center;
         }
 
-        /* Khung quảng cáo chính */
         .banner {
             max-width: 820px;
             width: 100%;
@@ -29,10 +28,9 @@
             border-radius: 8px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             line-height: 1.65;
-            overflow: hidden; /* Đảm bảo khung ôm trọn phần tử float bên trong */
+            overflow: hidden; 
         }
 
-        /* Tiêu đề trích dẫn */
         .banner h1 {
             color: #FFFFFF;
             font-size: 26px;
@@ -43,7 +41,6 @@
             font-style: italic;
         }
 
-        /* Ảnh Trường Thành nổi bên phải */
         .anhnoi {
             width: 260px;
             height: auto;
@@ -54,7 +51,6 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
 
-        /* Định dạng các đoạn văn */
         .banner p {
             text-align: justify;
             font-size: 16px;
@@ -66,7 +62,6 @@
             margin-bottom: 0;
         }
 
-        /* Tối ưu hiển thị trên màn hình nhỏ (điện thoại) */
         @media (max-width: 600px) {
             .banner {
                 padding: 20px;
