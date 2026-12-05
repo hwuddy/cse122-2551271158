@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+  background-color: #fffaf3;
+  line-height: 1.7;
+}
+
+.bai-viet {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 32px 24px 44px;
+}
+
+/* Bố cục 2 cột: cột trái cố định 300px, cột phải chiếm phần còn lại */
+.cotbai {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Cột trái: ảnh đồi cát bo góc và có bóng đổ */
+.cot-trai img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(90, 52, 10, 0.35);
+}
+
+.cot-trai figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: italic;
+  color: #8d6e63;
+  text-align: center;
+}
+
+/* Tiêu đề vàng đồng, bóng đổ nổi khối */
+.cot-phai h1 {
+  color: #C9A227;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 18px;
+  text-shadow:
+    1px 1px 0 #8a6b12,
+    2px 2px 0 #6f560e,
+    3px 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Khung nội dung: viền nét đứt màu cam, bo góc 8px */
+.noi-dung {
+  border: 2px dashed #E07B00;
+  border-radius: 8px;
+  padding: 18px 22px;
+  background-color: #fffdf8;
+}
+
+.noi-dung p {
+  margin-bottom: 14px;
+  text-align: justify;
+}
+
+.noi-dung p:last-child {
+  margin-bottom: 0;
+}
+
+.noi-dung p:first-of-type::first-letter {
+  color: #E07B00;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 0.9;
+  float: left;
+  margin: 6px 8px 0 0;
+}
+
+@media (max-width: 640px) {
+  .cotbai {
+    grid-template-columns: 1fr;
+  }
+}
