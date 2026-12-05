@@ -1,0 +1,561 @@
+/* ============================================================
+   BÀI 22 - Chuyển đổi giao diện Sáng / Tối
+   Kỹ thuật: CSS Custom Properties (biến màu) + class body.toi
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- 1. BẢNG BIẾN MÀU ---------- */
+
+/* Chế độ Sáng (mặc định) */
+:root {
+  --nen: #ffffff;   /* nền trang   */
+  --chu: #0f172a;   /* màu chữ     */
+  --the: #f1f5f9;   /* nền thẻ     */
+  --vien: #e2e8f0;  /* đường viền  */
+  --nhan: #2563eb;  /* màu nhấn    */
+
+  /* biến phụ trợ, tự suy ra theo chế độ */
+  --chu-phu: #64748b;
+  --nhan-nhat: rgba(37, 99, 235, 0.10);
+  --bong: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Chế độ Tối: chỉ cần thêm class "toi" vào <body> */
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+
+  --chu-phu: #94a3b8;
+  --nhan-nhat: rgba(96, 165, 250, 0.14);
+  --bong: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2. NỀN TẢNG TRANG ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--nen);
+  color: var(--chu);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* Hiệu ứng chuyển màu chỉ bật sau khi trang đã vẽ xong (js thêm lớp .da-san) */
+body.da-san,
+body.da-san .thanh-dau,
+body.da-san .the,
+body.da-san .bang th,
+body.da-san .bang td,
+body.da-san .nhap,
+body.da-san .nut,
+body.da-san .nhan,
+body.da-san .chan-trang,
+body.da-san pre {
+  transition: background-color 0.35s ease, color 0.35s ease,
+              border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+code,
+kbd,
+pre {
+  font-family: "Consolas", "Courier New", monospace;
+}
+
+code {
+  background-color: var(--nhan-nhat);
+  color: var(--nhan);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+
+kbd {
+  background-color: var(--nen);
+  border: 1px solid var(--vien);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 0.85em;
+}
+
+/* ---------- 3. THANH ĐẦU TRANG ---------- */
+
+.thanh-dau {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px clamp(16px, 5vw, 48px);
+  background-color: var(--nen);
+  border-bottom: 1px solid var(--vien);
+  backdrop-filter: blur(6px);
+}
+
+.thanh-dau__tieu-de {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  letter-spacing: 0.2px;
+}
+
+.thanh-dau__phu {
+  color: var(--chu-phu);
+  font-size: 0.9rem;
+}
+
+.thanh-dau__cong-cu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thanh-dau__trang-thai {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--chu-phu);
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Nút gạt hình viên thuốc 64px x 32px */
+.cong-gat {
+  position: relative;
+  width: 64px;
+  height: 32px;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background-color: var(--the);
+  cursor: pointer;
+  flex: none;
+}
+
+.cong-gat:focus-visible {
+  outline: 3px solid var(--nhan);
+  outline-offset: 2px;
+}
+
+/* Chấm tròn trắng trượt từ trái sang phải */
+.cong-gat__nut {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.toi .cong-gat__nut {
+  transform: translateX(32px);
+}
+
+body.toi .cong-gat {
+  background-color: var(--nhan);
+  border-color: var(--nhan);
+}
+
+/* Hai biểu tượng mặt trời / mặt trăng nằm lùi sau chấm trượt */
+.cong-gat__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--chu-phu);
+  pointer-events: none;
+}
+
+.cong-gat__icon--nang {
+  right: 8px;
+}
+
+.cong-gat__icon--trang {
+  left: 8px;
+  color: #ffffff;
+  opacity: 0;
+}
+
+body.toi .cong-gat__icon--nang {
+  color: var(--chu-phu);
+  opacity: 0;
+}
+
+body.toi .cong-gat__icon--trang {
+  opacity: 0.9;
+}
+
+/* ---------- 4. NỘI DUNG ---------- */
+
+.noi-dung {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 5vw, 48px) 64px;
+}
+
+.kho + .kho {
+  margin-top: 44px;
+}
+
+.kho__chu-de {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.kho__phu {
+  color: var(--chu-phu);
+  margin-bottom: 18px;
+}
+
+/* Lưới 3 cột cho thẻ bước và thẻ xem trước */
+.buoc,
+.ghep {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* ---------- 5. THẺ ---------- */
+
+.the {
+  background-color: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--bong);
+}
+
+.the--bang,
+.the--ma {
+  padding: 10px 16px;
+}
+
+.the__so {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--nhan);
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.the__de {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.the__bai {
+  color: var(--chu-phu);
+  font-size: 0.95rem;
+}
+
+.the__bai + .tang {
+  margin-top: 14px;
+}
+
+/* ---------- 6. BẢNG BIẾN MÀU ---------- */
+
+.bang {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.bang th,
+.bang td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--vien);
+}
+
+.bang thead th {
+  color: var(--chu-phu);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 0.76rem;
+}
+
+.bang tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bang tbody tr:hover td {
+  background-color: var(--nhan-nhat);
+}
+
+.mau {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.mau::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background-color: var(--ten-mau, transparent);
+  border: 1px solid var(--vien);
+}
+
+/* Ô màu đọc trực tiếp từ biến đang chạy (js tô nền bằng style nội tuyến) */
+.song {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.song__o {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid var(--vien);
+  background-color: var(--nen);
+}
+
+.song b {
+  font-weight: 600;
+}
+
+/* ---------- 7. NÚT, Ô NHẬP, NHÃN ---------- */
+
+.tang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nut {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.nut--chinh {
+  background-color: var(--nhan);
+  color: #ffffff;
+}
+
+.nut--chinh:hover {
+  filter: brightness(1.1);
+}
+
+.nut--phu {
+  background-color: transparent;
+  color: var(--chu);
+  border-color: var(--vien);
+}
+
+.nut--phu:hover {
+  border-color: var(--nhan);
+  color: var(--nhan);
+}
+
+.nut:focus-visible {
+  outline: 3px solid var(--nhan);
+  outline-offset: 2px;
+}
+
+.nhan-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--chu-phu);
+  margin: 12px 0 4px;
+}
+
+.nhap {
+  width: 100%;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vien);
+  background-color: var(--nen);
+  color: var(--chu);
+}
+
+.nhap:focus {
+  outline: none;
+  border-color: var(--nhan);
+  box-shadow: 0 0 0 3px var(--nhan-nhat);
+}
+
+.danh-sach-nhan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.nhan {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--nhan-nhat);
+  color: var(--nhan);
+}
+
+/* ---------- 8. DANH SÁCH GẠCH ĐẦU DÒNG ---------- */
+
+.gach {
+  list-style: none;
+  margin: 10px 0 16px;
+}
+
+.gach li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  color: var(--chu-phu);
+  font-size: 0.93rem;
+}
+
+.gach li::before {
+  content: "\2022";
+  position: absolute;
+  left: 6px;
+  color: var(--nhan);
+  font-size: 1.2rem;
+  line-height: 1.1;
+}
+
+.gach b {
+  color: var(--chu);
+}
+
+/* ---------- 9. KHỐI MÃ NGUỒN ---------- */
+
+.the--ma details {
+  padding: 12px 0;
+}
+
+.the--ma details + details {
+  border-top: 1px solid var(--vien);
+}
+
+.the--ma summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--chu);
+  list-style-position: inside;
+}
+
+.the--ma summary::marker {
+  color: var(--nhan);
+}
+
+.the--ma pre {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--nen);
+  border: 1px solid var(--vien);
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--chu);
+}
+
+/* ---------- 10. CHÂN TRANG ---------- */
+
+.chan-trang {
+  border-top: 1px solid var(--vien);
+  background-color: var(--the);
+  padding: 22px clamp(16px, 5vw, 48px);
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: 0.88rem;
+}
+
+.chan-trang p + p {
+  margin-top: 6px;
+}
+
+.chan-trang__tach {
+  margin: 0 10px;
+  color: var(--vien);
+}
+
+.link {
+  color: var(--nhan);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 11. RESPONSIVE ---------- */
+
+@media (max-width: 560px) {
+  .thanh-dau {
+    align-items: flex-start;
+  }
+
+  .bang thead {
+    display: none;
+  }
+
+  .bang,
+  .bang tbody,
+  .bang tr,
+  .bang td {
+    display: block;
+    width: 100%;
+  }
+
+  .bang tr {
+    border-bottom: 1px solid var(--vien);
+    padding: 8px 0;
+  }
+
+  .bang td {
+    border: none;
+    padding: 5px 4px 5px 92px;
+    position: relative;
+  }
+
+  /* Ô trên mobile tự gắn nhãn cột để khỏi bị mất ngữ cảnh */
+  .bang td::before {
+    content: attr(data-cot);
+    position: absolute;
+    left: 4px;
+    top: 5px;
+    width: 84px;
+    color: var(--chu-phu);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}

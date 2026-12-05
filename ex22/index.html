@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 22 - Chuyển đổi giao diện Tối / Sáng với CSS Variables &amp; JavaScript</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== THANH ĐẦU TRANG: tiêu đề trái + nút gạt phải ===== -->
+  <header class="thanh-dau">
+    <div class="thanh-dau__chu">
+      <h1 class="thanh-dau__tieu-de">Chế độ Tối / Sáng</h1>
+      <p class="thanh-dau__phu">CSE122 &middot; Bài 22 &mdash; CSS Custom Properties + JavaScript</p>
+    </div>
+
+    <div class="thanh-dau__cong-cu">
+      <span class="thanh-dau__trang-thai" id="trang-thai">Sáng</span>
+      <!-- Nút gạt viên thuốc 64 x 32, chấm trắng trượt khi bật chế độ Tối -->
+      <button type="button" class="cong-gat" id="cong-gat"
+              role="switch" aria-checked="false" aria-label="Bật giao diện tối">
+        <span class="cong-gat__icon cong-gat__icon--nang">&#9728;</span>
+        <span class="cong-gat__icon cong-gat__icon--trang">&#9790;</span>
+        <span class="cong-gat__nut"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="noi-dung">
+
+    <!-- ===== 1. KỸ THUẬT 3 BƯỚC ===== -->
+    <section class="kho">
+      <h2 class="kho__chu-de">Kỹ thuật 3 bước</h2>
+      <p class="kho__phu">Một cú nhấp chuột đổi cả trang: không tải lại, không viết lại CSS, không đụng đến từng phần tử.</p>
+
+      <div class="buoc">
+        <article class="the the--buoc">
+          <p class="the__so">1</p>
+          <h3 class="the__de">Khai báo biến màu</h3>
+          <p class="the__bai">Gán màu vào thuộc tính tuỳ biến <code>--nen</code>, <code>--chu</code>&hellip; ngay trong <code>:root</code>.</p>
+        </article>
+        <article class="the the--buoc">
+          <p class="the__so">2</p>
+          <h3 class="the__de">Đè biến theo chế độ</h3>
+          <p class="the__bai">Chỉ cần <code>body.toi</code> xuất hiện, cả 5 biến nhận giá trị tối mới.</p>
+        </article>
+        <article class="the the--buoc">
+          <p class="the__so">3</p>
+          <h3 class="the__de">JavaScript bật / tắt class</h3>
+          <p class="the__bai"><code>document.body.classList.toggle('toi')</code> &mdash; mọi phần tử tự tô lại theo <code>var()</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 2. BẢNG BIẾN MÀU SỐNG ===== -->
+    <section class="kho">
+      <h2 class="kho__chu-de">Bảng biến màu đang chạy</h2>
+      <p class="kho__phu">Cột <em>Hiện tại</em> đọc trực tiếp <code>getComputedStyle()</code> ngay khi bạn gạt công tắc.</p>
+
+      <div class="the the--bang">
+        <table class="bang">
+          <thead>
+            <tr>
+              <th scope="col">Biến</th>
+              <th scope="col">Vai trò</th>
+              <th scope="col">Sáng <code>:root</code></th>
+              <th scope="col">Tối <code>body.toi</code></th>
+              <th scope="col">Hiện tại</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-cot="Biến"><code>--nen</code></td>
+              <td data-cot="Vai trò">Màu nền trang</td>
+              <td data-cot="Sáng"><span class="mau" style="--ten-mau:#ffffff">#ffffff</span></td>
+              <td data-cot="Tối"><span class="mau" style="--ten-mau:#0f172a">#0f172a</span></td>
+              <td data-cot="Hiện tại"><span class="song" data-bien="--nen"><i class="song__o"></i><b>#ffffff</b></span></td>
+            </tr>
+            <tr>
+              <td data-cot="Biến"><code>--chu</code></td>
+              <td data-cot="Vai trò">Màu chữ chính</td>
+              <td data-cot="Sáng"><span class="mau" style="--ten-mau:#0f172a">#0f172a</span></td>
+              <td data-cot="Tối"><span class="mau" style="--ten-mau:#e2e8f0">#e2e8f0</span></td>
+              <td data-cot="Hiện tại"><span class="song" data-bien="--chu"><i class="song__o"></i><b>#0f172a</b></span></td>
+            </tr>
+            <tr>
+              <td data-cot="Biến"><code>--the</code></td>
+              <td data-cot="Vai trò">Màu nền thẻ</td>
+              <td data-cot="Sáng"><span class="mau" style="--ten-mau:#f1f5f9">#f1f5f9</span></td>
+              <td data-cot="Tối"><span class="mau" style="--ten-mau:#1e293b">#1e293b</span></td>
+              <td data-cot="Hiện tại"><span class="song" data-bien="--the"><i class="song__o"></i><b>#f1f5f9</b></span></td>
+            </tr>
+            <tr>
+              <td data-cot="Biến"><code>--vien</code></td>
+              <td data-cot="Vai trò">Màu đường viền</td>
+              <td data-cot="Sáng"><span class="mau" style="--ten-mau:#e2e8f0">#e2e8f0</span></td>
+              <td data-cot="Tối"><span class="mau" style="--ten-mau:#334155">#334155</span></td>
+              <td data-cot="Hiện tại"><span class="song" data-bien="--vien"><i class="song__o"></i><b>#e2e8f0</b></span></td>
+            </tr>
+            <tr>
+              <td data-cot="Biến"><code>--nhan</code></td>
+              <td data-cot="Vai trò">Màu nhấn / liên kết</td>
+              <td data-cot="Sáng"><span class="mau" style="--ten-mau:#2563eb">#2563eb</span></td>
+              <td data-cot="Tối"><span class="mau" style="--ten-mau:#60a5fa">#60a5fa</span></td>
+              <td data-cot="Hiện tại"><span class="song" data-bien="--nhan"><i class="song__o"></i><b>#2563eb</b></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 3. XEM TRƯỚC THÀNH PHẦN ===== -->
+    <section class="kho">
+      <h2 class="kho__chu-de">Xem trước thành phần</h2>
+      <p class="kho__phu">Tất cả ô dưới đây chỉ dùng <code>var(--&hellip;)</code>, không hề có mã màu cứng.</p>
+
+      <div class="ghep">
+        <article class="the">
+          <h3 class="the__de">Thẻ thông tin</h3>
+          <p class="the__bai">Nền thẻ lấy từ <code>--the</code>, viền lấy từ <code>--vien</code>, chữ lấy từ <code>--chu</code>. Đổi chế độ là đổi cả bộ.</p>
+          <div class="tang">
+            <button type="button" class="nut nut--chinh">Nút chính (--nhan)</button>
+            <button type="button" class="nut nut--phu">Nút phụ (--vien)</button>
+          </div>
+        </article>
+
+        <article class="the">
+          <h3 class="the__de">Biểu mẫu</h3>
+          <label class="nhan-label" for="ho">Họ và tên</label>
+          <input class="nhap" id="ho" type="text" placeholder="Nguyễn Văn A">
+          <label class="nhan-label" for="mon">Học phần</label>
+          <select class="nhap" id="mon">
+            <option>CSE122 - Lập trình Web</option>
+            <option>CSE121 - Lập trình hướng đối tượng</option>
+          </select>
+          <div class="danh-sach-nhan">
+            <span class="nhan">CSS Variables</span>
+            <span class="nhan">Dark Theme</span>
+            <span class="nhan">localStorage</span>
+          </div>
+        </article>
+
+        <article class="the">
+          <h3 class="the__de">Điều khiển chế độ</h3>
+          <p class="the__bai">Ba cách cùng trigger một class <code>body.toi</code>:</p>
+          <ul class="gach">
+            <li>Gạt công tắc <b>viên thuốc</b> ở góc phải thanh đầu trang.</li>
+            <li>Nhấn nút <b>Đổi ngay</b> bên dưới.</li>
+            <li>Bấm phím <kbd>T</kbd> trên bàn phím.</li>
+          </ul>
+          <div class="tang">
+            <button type="button" class="nut nut--chinh" id="nut-doi">Đổi ngay</button>
+            <button type="button" class="nut nut--phu" id="nut-he-thong">Theo hệ thống</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. MÃ NGUỒN ===== -->
+    <section class="kho">
+      <h2 class="kho__chu-de">Mã nguồn cốt lõi</h2>
+      <p class="kho__phu">Bấm để mở từng khối.</p>
+
+      <div class="the the--ma">
+        <details open>
+          <summary>CSS &mdash; hai bảng biến, một lớp <code>body.toi</code></summary>
+          <pre><code>:root {
+  --nen: #ffffff;  /* nền trang   */
+  --chu: #0f172a;  /* màu chữ     */
+  --the: #f1f5f9;  /* nền thẻ      */
+  --vien: #e2e8f0; /* đường viền   */
+  --nhan: #2563eb; /* màu nhấn     */
+}
+
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+}
+
+body { background: var(--nen); color: var(--chu); }
+.the { background: var(--the); border: 1px solid var(--vien); }</code></pre>
+        </details>
+
+        <details>
+          <summary>JavaScript &mdash; bật class, lưu lựa chọn, theo hệ thống</summary>
+          <pre><code>const KEY = 'ex22-giao-dien';
+
+function dat(giaoDienToi) {
+  document.body.classList.toggle('toi', giaoDienToi);
+  gat.setAttribute('aria-checked', String(giaoDienToi));
+  document.getElementById('trang-thai').textContent = giaoDienToi ? 'Tối' : 'Sáng';
+}
+
+let toi = localStorage.getItem(KEY) === 'toi';
+if (localStorage.getItem(KEY) === null) {
+  toi = window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+dat(toi);
+
+gat.addEventListener('click', () => {
+  toi = !document.body.classList.contains('toi');
+  dat(toi);
+  localStorage.setItem(KEY, toi ? 'toi' : 'sang');
+});</code></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="chan-trang">
+    <p>Bài 22 &mdash; Chuyển đổi giao diện Sáng / Tối &middot; Mã SV 2551271158 &middot; CSE122 - TLU</p>
+    <p>
+      <a class="link" href="../ex21/index.html">Bài liền trước: Bài 21</a>
+      <span class="chan-trang__tach">|</span>
+      <a class="link" href="https://github.com/hwuddy/cse122-2551271158" target="_blank" rel="noopener">Kho bài tập trên GitHub</a>
+    </p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
