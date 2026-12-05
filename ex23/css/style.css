@@ -1,0 +1,212 @@
+/* ============================================================
+   BÀI 23 - Thư viện ảnh: Hiệu ứng Hover
+   Lưới 3 cột | ô ảnh bo góc 12px | ảnh cao 180px object-fit: cover
+   Lớp phủ .lop-phu chuyển sắc trong suốt -> đen, trượt lên khi hover
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --den-phu: 20, 24, 32;          /* màu lớp phủ (rgb để dùng với rgba) */
+  --nho: #1f7a68;                 /* xanh ngọc - nhãn & điểm nhấn */
+  --nho-tham: #114b40;
+  --muc: #35404a;
+  --nhat: #7b8794;
+  --nen: #eef1f4;
+  --ong-anh: 180px;               /* chiều cao cố định của mọi tấm ảnh */
+  --lop-phu: 84px;                /* chiều cao lớp phủ khi chưa hover */
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--muc);
+  background-color: var(--nen);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(31, 122, 104, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(255, 179, 71, 0.16), transparent 40%);
+  background-attachment: fixed;
+  line-height: 1.6;
+}
+
+.thu-vien {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+}
+
+/* ---------- PHẦN MỞ ĐẦU ---------- */
+.mo-dau {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.mo-dau__nhan {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--nho-tham);
+  background-color: rgba(31, 122, 104, 0.12);
+}
+
+.mo-dau__tieu-de {
+  margin: 14px 0 8px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--nho-tham);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.mo-dau__gioi-thieu {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: var(--nhat);
+}
+
+/* ---------- LƯỚI 3 CỘT ---------- */
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* ---------- Ô ẢNH ---------- */
+.o-anh {
+  position: relative;
+  overflow: hidden;               /* cắt phần ảnh phóng to ra ngoài ô */
+  border-radius: 12px;
+  background-color: #cfd6dd;
+  box-shadow: 0 6px 16px rgba(31, 45, 61, 0.16);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: var(--ong-anh);         /* 180px */
+  object-fit: cover;              /* phủ kín ô, không méo tỉ lệ */
+  transition: transform 0.55s ease;
+}
+
+/* ---------- LỚP PHỦ Ở ĐÁY Ô ẢNH ---------- */
+.lop-phu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;               /* nội dung chưa tới lượt bị cắt ở đỉnh lớp phủ */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  height: var(--lop-phu);         /* 84px: đủ chỗ cho tên danh thắng 1-2 dòng */
+  padding: 14px;
+  color: #fff;
+  /* chuyển sắc từ trong suốt (phía trên) sang đen (đáy ô ảnh) */
+  background-image: linear-gradient(
+    to top,
+    rgba(var(--den-phu), 0.94) 0%,
+    rgba(var(--den-phu), 0.78) 52%,
+    rgba(var(--den-phu), 0) 100%
+  );
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transition: height 0.42s ease;
+}
+
+.lop-phu__nhan {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffd479;
+  background-color: rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease 0.06s, transform 0.35s ease 0.06s;
+}
+
+.lop-phu__ten {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lop-phu__mo-ta {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease 0.1s, transform 0.38s ease 0.1s;
+}
+
+/* ---------- HIỆU ỨNG HOVER ---------- */
+.o-anh:hover {
+  box-shadow: 0 16px 30px rgba(31, 45, 61, 0.30);
+  transform: translateY(-4px);
+}
+
+.o-anh:hover img {
+  transform: scale(1.15);         /* ảnh zoom nhẹ */
+}
+
+/* lớp phủ chiếm toàn bộ ô ảnh và đẩy mô tả hiện ra */
+.o-anh:hover .lop-phu {
+  height: var(--ong-anh);
+}
+
+.o-anh:hover .lop-phu__nhan,
+.o-anh:hover .lop-phu__mo-ta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- PHẦN KẾT ---------- */
+.ket-bai {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nhat);
+}
+
+.ket-bai code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  color: var(--nho-tham);
+  background-color: rgba(31, 122, 104, 0.10);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .luoi { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .luoi { grid-template-columns: 1fr; }
+  .mo-dau__tieu-de { font-size: 26px; }
+}
+
+/* Tôn trọng tuỳ chọn giảm hiệu ứng của hệ thống */
+@media (prefers-reduced-motion: reduce) {
+  .o-anh,
+  .o-anh img,
+  .lop-phu,
+  .lop-phu__nhan,
+  .lop-phu__mo-ta {
+    transition: none;
+  }
+}
