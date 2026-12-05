@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  background: linear-gradient(160deg, #dbeafe 0%, #f5f3ff 55%, #fee2e2 100%);
+}
+
+/* Khung chính: 420px, nền trắng mờ, bo góc, đổ bóng */
+.khung-bai {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(21, 101, 192, 0.22);
+  padding: 26px 22px 22px;
+}
+
+/* Tờ lịch bloc: viền xám, nền trắng, chữ căn giữa */
+.tolich {
+  border: 1px solid #ccc;
+  background: #ffffff;
+  text-align: center;
+  padding: 18px 0 16px;
+}
+
+.tolich .nam {
+  color: #c62828;
+  font-size: 14px;
+}
+
+.tolich .thang {
+  color: #1565c0;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+/* Số ngày là điểm nhấn của tờ lịch */
+.tolich .ngay {
+  color: #c62828;
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+.tolich .thu {
+  color: #1565c0;
+  font-size: 18px;
+}
+
+/* Dòng lời chào theo giờ thực tế */
+.chao {
+  color: #c62828;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  margin: 16px 0;
+}
+
+/* Biểu mẫu tra cứu: 3 ô số + nút, xếp hàng ngang */
+#formlich {
+  border: 2px solid #1565c0;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#formlich input {
+  width: 68px;
+  font: inherit;
+  text-align: center;
+  padding: 9px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+#formlich input:focus {
+  outline: none;
+  border-color: #1565c0;
+  background: #ffffff;
+}
+
+#formlich button {
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1565c0;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+#formlich button:hover {
+  filter: brightness(0.92);
+}
+
+/* Báo lỗi nhập liệu, giữ chỗ để layout không bị nhảy */
+.bao-loi {
+  min-height: 20px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #c62828;
+}
