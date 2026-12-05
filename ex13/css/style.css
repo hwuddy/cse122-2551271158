@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #0b2545 0%, #13315c 55%, #0b2545 100%);
+}
+
+/* Khung bài: thẻ sáng đặt giữa trang */
+.khung-bai {
+  width: 560px;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(4, 16, 38, 0.45);
+  padding: 28px 26px 24px;
+  text-align: center;
+}
+
+.ten-bai {
+  font-size: 24px;
+  color: #0b2545;
+  margin-bottom: 10px;
+}
+
+/* Dòng lời chào đổi theo giờ thực tế */
+.chao {
+  font-size: 18px;
+  font-style: italic;
+  color: #c62828;
+  margin-bottom: 18px;
+}
+
+/* Khung đồng hồ: nền đen tuyệt đối #000000 theo đề bài */
+.dong-ho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 22px;
+  background-color: #000000;
+  border: 3px solid #1e3a2f;
+  border-radius: 10px;
+  box-shadow: inset 0 0 26px rgba(52, 232, 138, 0.22);
+}
+
+/* Ảnh chữ số 00.gif - 09.gif, giữ đúng kích thước gốc 44x72 */
+.so {
+  width: 44px;
+  height: 72px;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(52, 232, 138, 0.55));
+}
+
+/* Ảnh dấu hai chấm haicham.gif tự nhấp nháy (GIF 2 frame) */
+.hai-cham {
+  width: 20px;
+  height: 72px;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(52, 232, 138, 0.45));
+}
+
+.ghi-chu {
+  font-size: 13px;
+  color: #5b6b7f;
+  margin-top: 14px;
+}
+
+/* Màn hình nhỏ: hạ tỉ lệ chữ số để đồng hồ không tràn khung */
+@media (max-width: 480px) {
+  .dong-ho {
+    gap: 3px;
+    padding: 12px 10px;
+  }
+
+  .so {
+    width: 30px;
+    height: 50px;
+  }
+
+  .hai-cham {
+    width: 14px;
+    height: 50px;
+  }
+}
