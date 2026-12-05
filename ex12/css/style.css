@@ -12,7 +12,13 @@ body {
   justify-content: center;
   align-items: flex-start;
   padding: 40px 16px;
-  background: linear-gradient(160deg, #dbeafe 0%, #f5f3ff 55%, #fee2e2 100%);
+  /* Ảnh nền Nen.gif, có màu dự phòng khi thiếu file */
+  background-color: #f7eeda;
+  background-image: url("../images/Nen.gif");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 /* Khung chính: 420px, nền trắng mờ, bo góc, đổ bóng */

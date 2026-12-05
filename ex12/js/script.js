@@ -23,11 +23,20 @@ function veToLich(ngay, thang, nam) {
 }
 
 function inLich() {
-  const ngay = Number(document.getElementById("nhap-ngay").value);
-  const thang = Number(document.getElementById("nhap-thang").value);
-  const nam = Number(document.getElementById("nhap-nam").value);
+  const giaTri = [
+    document.getElementById("nhap-ngay").value,
+    document.getElementById("nhap-thang").value,
+    document.getElementById("nhap-nam").value
+  ];
+  const ngay = Number(giaTri[0]);
+  const thang = Number(giaTri[1]);
+  const nam = Number(giaTri[2]);
   const baoLoi = document.getElementById("bao-loi");
 
+  if (giaTri.some(function (gt) { return gt.trim() === ""; })) {
+    baoLoi.textContent = "Vui lòng nhập đủ Ngày, Tháng, Năm.";
+    return;
+  }
   if (!Number.isInteger(ngay) || !Number.isInteger(thang) || !Number.isInteger(nam)) {
     baoLoi.textContent = "Ngày, Tháng, Năm phải là số nguyên.";
     return;
