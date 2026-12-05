@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+  background-color: #f4f7f3;
+}
+
+/* Dải tiêu đề: nền xanh lá đậm, chữ vàng tươi căn giữa */
+header {
+  background-color: #2E7D32;
+  color: #FFEB3B;
+  text-align: center;
+  padding: 18px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+/* Đoạn dẫn nhập: chữ xanh đậm, in nghiêng, kẻ ngang bên dưới */
+.dannhap {
+  color: #1b5e20;
+  font-style: italic;
+  border-bottom: 1px solid #e0e6df;
+  padding: 14px 24px;
+  line-height: 1.6;
+}
+
+/* Lưới 3 cột x 2 hàng cho 6 thẻ kỳ quan */
+.luoiky-quan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.the {
+  background-color: #ffffff;
+  border: 1px solid #e0e6df;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.the:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(27, 94, 32, 0.18);
+}
+
+/* Ảnh kỳ quan cao 150px, phủ kín khung, viền đáy xanh lá */
+.the img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 3px solid #2E7D32;
+}
+
+.the h2 {
+  font-size: 18px;
+  color: #2E7D32;
+  padding: 12px 14px 6px;
+}
+
+.the p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #444;
+  padding: 0 14px 14px;
+}
+
+/* Thẻ đang được chọn bằng script.js */
+.the.da-chon {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 2px #2E7D32;
+}
+
+.trang-thai {
+  text-align: center;
+  font-size: 14px;
+  color: #1b5e20;
+  padding: 0 24px 24px;
+}
