@@ -1,0 +1,427 @@
+/* ============================================================
+   BÀI 21 - Cổng thông tin 4 vùng với CSS Grid Areas
+   Vùng: banner | menu | main | footer
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --do: #C62828;
+  --do-tham: #8E0000;
+  --vang: #ffd54f;
+  --muc: #4a5058;
+  --trang: #ffffff;
+  --nen-trang: #f5f6f8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--muc);
+  background-color: var(--nen-trang);
+  line-height: 1.6;
+}
+
+/* ---------- KHUÔN LƯỚI 4 VÙNG ---------- */
+.cang {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   main"
+    "footer footer footer";
+}
+
+/* ---------- VÙNG 1: BANNER ---------- */
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 30px;
+  color: var(--trang);
+  background-color: var(--do);
+  background-image:
+    linear-gradient(105deg, rgba(142, 0, 0, 0.88) 0%, rgba(198, 40, 40, 0.55) 45%, rgba(142, 0, 0, 0.35) 100%),
+    url("../images/nen-banner.png");
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.banner__logo {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: var(--trang);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto;
+}
+
+.banner__tieu-de {
+  font-size: 30px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.banner__phu {
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.banner__ma {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--do-tham);
+  background-color: var(--vang);
+  border-radius: 999px;
+}
+
+/* ---------- VÙNG 2: MENU DỌC (200px) ---------- */
+.menu {
+  grid-area: menu;
+  width: 200px;
+  padding: 18px 0 26px;
+  background-image: linear-gradient(180deg, var(--do) 0%, var(--do-tham) 100%);
+  color: var(--trang);
+  box-shadow: inset -6px 0 12px rgba(0, 0, 0, 0.18);
+}
+
+.menu__chu-de {
+  padding: 0 16px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.menu__chu-de--khac {
+  margin-top: 22px;
+}
+
+.menu__danh-sach {
+  list-style: none;
+}
+
+.menu__noi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--trang);
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.menu__noi span {
+  flex: 0 0 auto;
+  min-width: 26px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--do-tham);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+}
+
+.menu__noi:hover,
+.menu__noi:focus-visible {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-left-color: var(--vang);
+  padding-left: 18px;
+  outline: none;
+}
+
+.menu__noi--ngo {
+  font-weight: 500;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- VÙNG 3: NỘI DUNG CHÍNH ---------- */
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  align-items: start;
+  gap: 24px;
+  padding: 26px 30px 40px;
+}
+
+.chu-de {
+  margin-bottom: 30px;
+  padding: 4px 0 0;
+  scroll-margin-top: 20px;
+}
+
+.chu-de__ten {
+  display: inline-block;
+  padding-bottom: 6px;
+  font-size: 21px;
+  color: var(--do-tham);
+  border-bottom: 3px solid var(--do);
+}
+
+.chu-de:target .chu-de__ten {
+  border-bottom-color: var(--vang);
+}
+
+.chu-de__mo-ta {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.bai {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.bai__the {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 12px 14px;
+  background-color: var(--trang);
+  border: 1px solid #e3e6ea;
+  border-left: 4px solid #d7dade;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--muc);
+  transition: border-left-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.bai__the:hover {
+  border-left-color: var(--do);
+  box-shadow: 0 10px 22px rgba(142, 0, 0, 0.14);
+  transform: translateY(-3px);
+}
+
+.bai__the em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--do);
+}
+
+.bai__the strong {
+  font-size: 15px;
+  color: #2f353c;
+}
+
+.bai__loai {
+  font-weight: 500 !important;
+  text-transform: none !important;
+  color: #939aa3 !important;
+  font-size: 12px !important;
+}
+
+.is-nay {
+  border-left-color: var(--do);
+  background-color: #fff6f6;
+}
+
+/* ---------- KHỐI CODE GIỚI THIỆU LƯỚI ---------- */
+.khoi {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background-color: #22272e;
+  border-radius: 10px;
+  color: #dbe4ee;
+}
+
+.khoi__ten {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--vang);
+}
+
+.khoi__ma {
+  padding: 12px 14px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  background-color: #171b20;
+  border-radius: 6px;
+}
+
+.khoi__ghi-chu {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #9fb0bd;
+}
+
+.khoi__ghi-chu code {
+  color: var(--vang);
+}
+
+/* ---------- CỘT PHỤ ---------- */
+.pho {
+  display: grid;
+  gap: 16px;
+}
+
+.the {
+  padding: 16px 18px;
+  background-color: var(--trang);
+  border: 1px solid #e3e6ea;
+  border-top: 4px solid var(--do);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(31, 38, 46, 0.06);
+}
+
+.the__ten {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--do-tham);
+}
+
+.the__chu {
+  font-size: 16px;
+  color: #2f353c;
+}
+
+.the__dt {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--trang);
+  text-decoration: none;
+  background-image: linear-gradient(90deg, var(--do), var(--do-tham));
+  border-radius: 999px;
+}
+
+.the__dt:hover {
+  filter: brightness(1.12);
+}
+
+.the__ghi-chu {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7a828c;
+}
+
+.check {
+  list-style: none;
+  font-size: 13px;
+}
+
+.check li {
+  padding: 6px 0 6px 20px;
+  border-bottom: 1px dashed #e6e9ec;
+  position: relative;
+}
+
+.check li:last-child {
+  border-bottom: 0;
+}
+
+.check li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.check code {
+  font-family: "Consolas", monospace;
+  color: var(--do-tham);
+}
+
+/* ---------- VÙNG 4: FOOTER ---------- */
+.footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  padding: 16px 30px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  background-image: linear-gradient(90deg, var(--do-tham), var(--do));
+}
+
+.footer__trai {
+  font-weight: 600;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .cang {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "footer";
+  }
+
+  .menu {
+    width: auto;
+    padding: 14px 16px 18px;
+  }
+
+  .banner {
+    flex-wrap: wrap;
+    padding: 16px 18px;
+  }
+
+  .banner__logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .banner__tieu-de {
+    font-size: 22px;
+  }
+
+  .banner__ma {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 16px 30px;
+  }
+
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+}

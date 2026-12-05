@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 21 - Cổng thông tin bài tập Lập trình Web (CSS Grid Areas)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Cổng thông tin 4 vùng: banner / menu / main / footer -->
+  <div class="cang">
+
+    <!-- ===== VÙNG 1: BANNER (trải suốt 3 cột) ===== -->
+    <header class="banner">
+      <img class="banner__logo" src="images/logo-tt.png"
+           alt="Logo hệ thống bài tập Lập trình Web" width="96" height="96">
+      <div class="banner__chu">
+        <h1 class="banner__tieu-de">Hệ thống bài tập Lập trình Web</h1>
+        <p class="banner__phu">CSE122 &middot; TLU &mdash; Bố cục trang cổng thông tin bằng CSS Grid Areas</p>
+      </div>
+      <p class="banner__ma">ex21</p>
+    </header>
+
+    <!-- ===== VÙNG 2: MENU DỌC BÊN TRÁI (rộng 200px) ===== -->
+    <nav class="menu" aria-label="Danh mục bài tập">
+      <h2 class="menu__chu-de">Chủ đề</h2>
+      <ul class="menu__danh-sach">
+        <li><a class="menu__noi" href="#html"><span>01</span>Ngôn ngữ HTML</a></li>
+        <li><a class="menu__noi" href="#javascript"><span>02</span>Ngôn ngữ JavaScript</a></li>
+        <li><a class="menu__noi" href="#doi-tuong"><span>03</span>Các đối tượng trong JavaScript</a></li>
+        <li><a class="menu__noi" href="#css"><span>04</span>CSS và bố cục hiện đại</a></li>
+      </ul>
+
+      <h2 class="menu__chu-de menu__chu-de--khac">Trao đổi</h2>
+      <ul class="menu__danh-sach">
+        <li><a class="menu__noi menu__noi--ngo" href="https://github.com/hwuddy/cse122-2551271158"
+               target="_blank" rel="noopener"><span>GH</span>Kho bài tập trên GitHub</a></li>
+        <li><a class="menu__noi menu__noi--ngo" href="../ex20/index.html"><span>ex</span>Bài liền trước: Bài 20</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== VÙNG 3: NỘI DUNG CHÍNH ===== -->
+    <main class="main">
+      <div class="main__cot">
+
+        <section class="chu-de" id="html">
+          <h2 class="chu-de__ten">Ngôn ngữ HTML</h2>
+          <p class="chu-de__mo-ta">Cú pháp thẻ, văn bản, hình ảnh, danh sách, bảng và biểu mẫu &mdash; nền móng của mọi trang web.</p>
+          <ul class="bai">
+            <li><a class="bai__the" href="../ex01/index.html"><em>Bài 01</em><strong>Bốn Mùa</strong><em class="bai__loai">Văn bản &amp; ảnh</em></a></li>
+            <li><a class="bai__the" href="../ex02/index.html"><em>Bài 02</em><strong>Hành trình Trung Hoa</strong><em class="bai__loai">Ảnh &amp; liên kết</em></a></li>
+            <li><a class="bai__the" href="../ex03/index.html"><em>Bài 03</em><strong>Vịnh Hạ Long</strong><em class="bai__loai">Bố cục trang</em></a></li>
+            <li><a class="bai__the" href="../ex04/index.html"><em>Bài 04</em><strong>Đà Nẵng &mdash; thành phố đáng sống</strong><em class="bai__loai">Bố cục trang</em></a></li>
+            <li><a class="bai__the" href="../ex05/index.html"><em>Bài 05</em><strong>Hoa tươi Nhân Ái</strong><em class="bai__loai">Ảnh động GIF</em></a></li>
+            <li><a class="bai__the" href="../ex06/index.html"><em>Bài 06</em><strong>Các món ngon Hà Nội</strong><em class="bai__loai">Danh sách</em></a></li>
+            <li><a class="bai__the" href="../ex07/index.html"><em>Bài 07</em><strong>Khuyến mãi Double Rich</strong><em class="bai__loai">Bảng</em></a></li>
+            <li><a class="bai__the" href="../ex08/index.html"><em>Bài 08</em><strong>Ai? Cái gì? Ở đâu?</strong><em class="bai__loai">Nhiều ảnh</em></a></li>
+            <li><a class="bai__the" href="../ex09/index.html"><em>Bài 09</em><strong>Hồ sơ cá nhân</strong><em class="bai__loai">Biểu mẫu</em></a></li>
+            <li><a class="bai__the" href="../ex10/index.html"><em>Bài 10</em><strong>Liên hệ với chúng tôi</strong><em class="bai__loai">Form &amp; validate</em></a></li>
+            <li><a class="bai__the" href="../ex11/index.html"><em>Bài 11</em><strong>Thư viện ảnh Việt Nam</strong><em class="bai__loai">Gallery</em></a></li>
+          </ul>
+        </section>
+
+        <section class="chu-de" id="javascript">
+          <h2 class="chu-de__ten">Ngôn ngữ JavaScript</h2>
+          <p class="chu-de__mo-ta">Biến, hàm, sự kiện và vòng lặp: cách làm trang web phản hồi với người dùng.</p>
+          <ul class="bai">
+            <li><a class="bai__the" href="../ex13/index.html"><em>Bài 13</em><strong>Đồng hồ số điện tử</strong><em class="bai__loai">setInterval</em></a></li>
+            <li><a class="bai__the" href="../ex20/index.html"><em>Bài 20</em><strong>Thí nghiệm hiệu ứng ảnh</strong><em class="bai__loai">DOM &amp; classList</em></a></li>
+          </ul>
+        </section>
+
+        <section class="chu-de" id="doi-tuong">
+          <h2 class="chu-de__ten">Các đối tượng trong JavaScript</h2>
+          <p class="chu-de__mo-ta">Đối tượng Date, String, Array, Math và các đối tượng chuẩn của trình duyệt.</p>
+          <ul class="bai">
+            <li><a class="bai__the" href="../ex12/index.html"><em>Bài 12</em><strong>In lịch tờ Ngày &ndash; Tháng &ndash; Năm</strong><em class="bai__loai">Date</em></a></li>
+            <li><a class="bai__the" href="../ex13/index.html"><em>Bài 13</em><strong>Đồng hồ số điện tử</strong><em class="bai__loai">Date &amp; timing</em></a></li>
+          </ul>
+        </section>
+
+        <section class="chu-de" id="css">
+          <h2 class="chu-de__ten">CSS và bố cục hiện đại</h2>
+          <p class="chu-de__mo-ta">Bộ chọn, hộp mô hình, Flexbox, Grid, chuyển sắc và hiệu ứng &mdash; trang bạn đang xem là một ví dụ Grid Areas.</p>
+          <ul class="bai">
+            <li><a class="bai__the" href="../ex14/index.html"><em>Bài 14</em><strong>6 kỳ quan thiên nhiên Việt Nam</strong><em class="bai__loai">Grid 3&times;2</em></a></li>
+            <li><a class="bai__the" href="../ex18/index.html"><em>Bài 18</em><strong>Bông điên điển mùa nước nổi</strong><em class="bai__loai">Bài viết &amp; list</em></a></li>
+            <li><a class="bai__the" href="../ex19/index.html"><em>Bài 19</em><strong>Mũi Né &mdash; huyền bí và quyến rũ</strong><em class="bai__loai">Ảnh &amp; khối</em></a></li>
+            <li><a class="bai__the is-nay" href="index.html"><em>Bài 21</em><strong>Cổng thông tin CSS Grid</strong><em class="bai__loai">Grid Areas &middot; đang xem</em></a></li>
+          </ul>
+
+          <div class="khoi" id="cau-truc">
+            <h3 class="khoi__ten">Bố cục 4 vùng của trang này</h3>
+            <pre class="khoi__ma"><code>.cang {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   main"
+    "footer footer footer";
+}</code></pre>
+            <p class="khoi__ghi-chu">Khuôn khổ CSS đặt trong <code>css/style.css</code>; mọi ảnh lấy từ <code>images/</code> bằng đường dẫn tương đối.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Cột phụ của vùng nội dung -->
+      <aside class="pho" aria-label="Thông tin hỗ trợ">
+        <section class="the">
+          <h3 class="the__ten">Gia sư đồng hành</h3>
+          <p class="the__chu"><strong>ChimCanhCut</strong></p>
+          <a class="the__dt" href="tel:0868600513">0868.600.513</a>
+          <p class="the__ghi-chu">Hỏi bài &middot; duyệt bố cục &middot; sửa lỗi CSS</p>
+        </section>
+
+        <section class="the">
+          <h3 class="the__ten">Quy chuẩn nộp bài</h3>
+          <ul class="check">
+            <li><code>cse122-2551271158/ex21/index.html</code></li>
+            <li><code>ex21/css/style.css</code> nạp bằng <code>&lt;link&gt;</code> trong <code>&lt;head&gt;</code></li>
+            <li><code>ex21/images/</code> &mdash; ảnh gọi đường dẫn tương đối</li>
+            <li>Tên tệp chữ thường, nối gạch ngang, không dấu</li>
+          </ul>
+        </section>
+
+        <section class="the">
+          <h3 class="the__ten">Kiểm tra nhanh</h3>
+          <p class="the__ghi-chu">Thu nhỏ cửa sổ dưới 760px: lưới 3 cột tự xếp thành 1 cột, banner &minus; menu &minus; nội dung &minus; footer giữ nguyên thứ tự.</p>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ===== VÙNG 4: FOOTER ===== -->
+    <footer class="footer">
+      <p class="footer__trai">Bản quyền &copy; 2026 &mdash; Hệ thống bài tập Lập trình Web &middot; CSE122</p>
+      <p class="footer__phai">Liên hệ: <strong>ChimCanhCut</strong> &middot; 0868.600.513</p>
+    </footer>
+
+  </div>
+</body>
+</html>
