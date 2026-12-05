@@ -1,0 +1,270 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #e7edf2;
+  background: radial-gradient(circle at 50% 0, #24313a 0, #131a1f 55%, #0c1114 100%) fixed;
+  line-height: 1.6;
+}
+
+/* ---------- Tiêu đề trang ---------- */
+.ieu-dau {
+  padding: 30px 16px 6px;
+  text-align: center;
+}
+
+.ieu-dau h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #f2c14b;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ieu-dau .sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #9fb0bd;
+}
+
+.thi-nghiem {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 18px 48px;
+}
+
+/* ---------- Khung trưng bày ảnh: nền tối, bo góc 12px ---------- */
+.khung-anh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 22px 22px;
+  background-color: #1c2226;
+  border: 1px solid #2c363d;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/*
+  Ảnh mặc định đang ở hiệu ứng Gray.
+  Bộ 10 hàm filter được giữ nguyên thứ tự ở mọi hiệu ứng để trình duyệt
+  nội suy (transition) mượt mà giữa các giá trị.
+*/
+.tam-anh {
+  display: block;
+  width: min(320px, 100%);
+  height: auto;
+  border-radius: 6px;
+  transform: scaleX(1) scaleY(1) rotate(0deg);
+  filter: grayscale(1) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transition: filter 0.5s ease, transform 0.5s ease, opacity 0.5s ease,
+              mask-image 0.5s ease, -webkit-mask-image 0.5s ease;
+}
+
+/* ---------- Dòng chữ nghệ thuật "Special For You" ---------- */
+.chu-nghe-thuat {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 1px;
+  /* Chữ màu vàng ánh kim chuyển sắc */
+  background: linear-gradient(105deg, #7a5b12 0, #d9b44a 22%, #fff6c9 45%, #e6c25a 62%, #8a6614 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+/* ---------- Thanh 13 nút hiệu ứng ---------- */
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.nut {
+  min-width: 86px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d6e1ea;
+  background-color: #3a4450;
+  border: 1px solid #4b5764;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+              border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.nut:hover {
+  background-color: #4a5765;
+  transform: translateY(-2px);
+}
+
+/* Nút đang được chọn: sáng màu xanh */
+.nut.active {
+  background-color: #0d6efd;
+  border-color: #4d9bff;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.3), 0 6px 16px rgba(13, 110, 253, 0.35);
+}
+
+.nut:focus-visible {
+  outline: 2px solid #9ec5ff;
+  outline-offset: 2px;
+}
+
+/* ---------- Dòng mô tả hiệu ứng ---------- */
+.nhan-bao {
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: center;
+  color: #9fb0bd;
+}
+
+.nhan-bao strong {
+  color: #f2c14b;
+}
+
+.nhan-bao .mo-ta {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-style: italic;
+  color: #7f8f9c;
+}
+
+/* ============================================================
+   13 HIỆU ỨNG ẢNH
+   Mỗi hiệu ứng ghi lại đủ 10 hàm filter theo đúng thứ tự:
+   grayscale - invert - blur - brightness - contrast - saturate
+   - hue-rotate - opacity - drop-shadow - drop-shadow
+   ============================================================ */
+
+/* 1. Gray: ảnh đen trắng (mặc định khi mở trang) */
+.hieu-ung-gray {
+  filter: grayscale(1) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* 2. Xray: đảo màu + tương phản cao + ám xanh như phim X-quang */
+.hieu-ung-xray {
+  filter: grayscale(1) invert(1) blur(0px) brightness(1.35) contrast(2.6)
+          saturate(0.35) hue-rotate(180deg) opacity(1)
+          drop-shadow(0 0 12px rgba(120, 200, 255, 0.6)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* 3. Invert: đảo ngược màu */
+.hieu-ung-invert {
+  filter: grayscale(0) invert(1) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* 4. Flip H: lật ảnh theo trục ngang */
+.hieu-ung-flip-h {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transform: scaleX(-1) scaleY(1) rotate(0deg);
+}
+
+/* 5. Flip V: lật ảnh theo trục dọc */
+.hieu-ung-flip-v {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transform: scaleX(1) scaleY(-1) rotate(0deg);
+}
+
+/* 6. Glow: ảnh phát sáng viền vàng */
+.hieu-ung-glow {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1.2) contrast(1.05)
+          saturate(1.4) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 16px rgba(255, 214, 120, 0.95)) drop-shadow(0 0 44px rgba(255, 168, 56, 0.55));
+}
+
+/* 7. Shadow: bóng đổ mềm */
+.hieu-ung-shadow {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 16px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* 8. Bold Shadow: bóng đổ đậm, hai lớp nổi khối */
+.hieu-ung-bold-shadow {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.8)) drop-shadow(10px 14px 22px rgba(0, 0, 0, 0.65));
+}
+
+/* 9. DropShadow: dùng bộ lọc SVG feDropShadow */
+.hieu-ung-drop-shadow {
+  filter: url(#svg-dropshadow);
+}
+
+/* 10. Blur: làm mờ ảnh */
+.hieu-ung-blur {
+  filter: grayscale(0) invert(0) blur(6px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* 11. Wave: ảnh gợn sóng bằng SVG feTurbulence + feDisplacementMap */
+.hieu-ung-wave {
+  filter: url(#svg-song-nuoc);
+}
+
+/* 12. Mask: che ảnh thành hình tròn mềm */
+.hieu-ung-mask {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(1)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 34%, rgba(0, 0, 0, 0) 72%);
+  mask-image: radial-gradient(circle at 50% 45%, #000 34%, rgba(0, 0, 0, 0) 72%);
+}
+
+/* 13. Alpha: ảnh trong mờ (thay cho IE Alpha(opacity=30)) */
+.hieu-ung-alpha {
+  filter: grayscale(0) invert(0) blur(0px) brightness(1) contrast(1)
+          saturate(1) hue-rotate(0deg) opacity(0.3)
+          drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+/* Ảnh không có filter SVG thì không cần chiếm chỗ trên trang */
+.svg-dinh-nghia {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .ieu-dau h1 {
+    font-size: 21px;
+  }
+
+  .chu-nghe-thuat {
+    font-size: 30px;
+  }
+
+  .nut {
+    min-width: 74px;
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}

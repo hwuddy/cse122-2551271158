@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ieu-dau">
+    <h1>Phòng thí nghiệm hiệu ứng ảnh</h1>
+    <p class="sub">Nâng cấp filter ảnh từ IE cũ sang chuẩn CSS3 Filter, Transform &amp; SVG Filter</p>
+  </header>
+
+  <main class="thi-nghiem">
+    <!-- Khung trưng bày ảnh: nền tối, bo góc 12px -->
+    <section class="khung-anh">
+      <img class="tam-anh hieu-ung-gray" src="images/hoahong.gif"
+           alt="Bông hoa hồng đỏ trong phòng thí nghiệm hiệu ứng">
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <!-- Thanh 13 nút hiệu ứng -->
+    <nav class="thanh-nut" aria-label="Chọn hiệu ứng cho ảnh">
+      <button type="button" class="nut active" data-hieu-ung="gray" aria-pressed="true">Gray</button>
+      <button type="button" class="nut" data-hieu-ung="xray" aria-pressed="false">Xray</button>
+      <button type="button" class="nut" data-hieu-ung="invert" aria-pressed="false">Invert</button>
+      <button type="button" class="nut" data-hieu-ung="flip-h" aria-pressed="false">Flip H</button>
+      <button type="button" class="nut" data-hieu-ung="flip-v" aria-pressed="false">Flip V</button>
+      <button type="button" class="nut" data-hieu-ung="glow" aria-pressed="false">Glow</button>
+      <button type="button" class="nut" data-hieu-ung="shadow" aria-pressed="false">Shadow</button>
+      <button type="button" class="nut" data-hieu-ung="bold-shadow" aria-pressed="false">Bold Shadow</button>
+      <button type="button" class="nut" data-hieu-ung="drop-shadow" aria-pressed="false">DropShadow</button>
+      <button type="button" class="nut" data-hieu-ung="blur" aria-pressed="false">Blur</button>
+      <button type="button" class="nut" data-hieu-ung="wave" aria-pressed="false">Wave</button>
+      <button type="button" class="nut" data-hieu-ung="mask" aria-pressed="false">Mask</button>
+      <button type="button" class="nut" data-hieu-ung="alpha" aria-pressed="false">Alpha</button>
+    </nav>
+
+    <p class="nhan-bao">
+      Hiệu ứng đang áp dụng:
+      <strong id="ten-hieu-ung">Gray</strong>
+      <span class="mo-ta" id="mo-ta-hieu-ung">grayscale(1) &mdash; ảnh về tông đen trắng.</span>
+    </p>
+  </main>
+
+  <!-- Bộ lọc SVG dùng cho DropShadow và Wave -->
+  <svg class="svg-dinh-nghia" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="svg-dropshadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="8" dy="14" stdDeviation="7" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+
+    <filter id="svg-song-nuoc" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.055" numOctaves="3" seed="7" result="noise">
+        <animate attributeName="baseFrequency" dur="10s"
+                 values="0.012 0.055;0.028 0.11;0.012 0.055" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="30"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script>
+    const cacNut = document.querySelectorAll('.thanh-nut .nut');
+    const tamAnh = document.querySelector('.tam-anh');
+    const tenHieuUng = document.getElementById('ten-hieu-ung');
+    const moTaHieuUng = document.getElementById('mo-ta-hieu-ung');
+
+    // Mô tả ngắn cho từng hiệu ứng hiển thị dưới thanh nút
+    const moTa = {
+      gray: 'grayscale(1) — ảnh về tông đen trắng.',
+      xray: 'invert + contrast cao — ảnh như phim X-quang.',
+      invert: 'invert(1) — đảo ngược toàn bộ màu sắc.',
+      'flip-h': 'transform: scaleX(-1) — lật ảnh theo trục ngang.',
+      'flip-v': 'transform: scaleY(-1) — lật ảnh theo trục dọc.',
+      glow: 'brightness + drop-shadow màu vàng — ảnh phát sáng.',
+      shadow: 'drop-shadow — bóng đổ mềm sát dưới ảnh.',
+      'bold-shadow': 'hai lớp drop-shadow — bóng đổ đậm, nổi khối.',
+      'drop-shadow': 'SVG feDropShadow — bóng đổ bằng bộ lọc SVG.',
+      blur: 'blur(6px) — làm mờ ảnh.',
+      wave: 'SVG feTurbulence + feDisplacementMap — ảnh gợn sóng.',
+      mask: 'mask-image — ảnh bị che thành hình tròn.',
+      alpha: 'opacity(0.3) — ảnh trong mờ như IE Alpha cũ.'
+    };
+
+    cacNut.forEach(function (nut) {
+      nut.addEventListener('click', function () {
+        // Gỡ trạng thái chọn khỏi các nút khác
+        cacNut.forEach(function (khac) {
+          khac.classList.remove('active');
+          khac.setAttribute('aria-pressed', 'false');
+        });
+
+        nut.classList.add('active');
+        nut.setAttribute('aria-pressed', 'true');
+
+        const hieuUng = nut.dataset.hieuUng;
+        tamAnh.className = 'tam-anh hieu-ung-' + hieuUng;
+        tenHieuUng.textContent = nut.textContent.trim();
+        moTaHieuUng.textContent = moTa[hieuUng] || '';
+      });
+    });
+  </script>
+</body>
+</html>
