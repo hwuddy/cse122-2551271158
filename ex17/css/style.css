@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cam: #c2410c;
+  --cam-tham: #9a3412;
+  --vien: #fed7aa;
+  --nho: #dc2626;
+  --nho-nhat: #fef2f2;
+  --xanh: #16a34a;
+}
+
+/* Nền trang kem cam, biểu mẫu nằm giữa màn hình */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px;
+  background-color: #fff7ed;
+}
+
+/* Khung biểu mẫu: rộng 560px, viền cam nhạt, bo góc 12px, nền trắng */
+.thedk {
+  width: 560px;
+  max-width: 100%;
+  padding: 0 32px 28px;
+  background-color: #ffffff;
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(194, 65, 12, 0.08);
+}
+
+.dau-trang {
+  padding: 22px 0 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #fff1e0;
+}
+
+.dau-trang h1 {
+  color: var(--cam);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dau-trang p {
+  margin-top: 5px;
+  color: #9a8b7f;
+  font-size: 13px;
+}
+
+.nhom {
+  margin-bottom: 14px;
+}
+
+.nhom label {
+  display: block;
+  margin-bottom: 6px;
+  color: #7c2d12;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Ô nhập ở trạng thái thường */
+.nhom input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e7e5e4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1c1917;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.nhom input:focus {
+  outline: none;
+  border-color: var(--cam);
+}
+
+/* Ô nhập sai: viền đỏ, nền hồng nhạt */
+.nhom input.loi {
+  border: 2px solid var(--nho);
+  background-color: var(--nho-nhat);
+}
+
+/* Ô nhập đúng: viền xanh lá, nền trắng */
+.nhom input.ok {
+  border: 2px solid var(--xanh);
+  background-color: #ffffff;
+}
+
+/* Dòng thông báo dưới ô, chừa chỗ sẵn để layout không bị giật */
+.tb {
+  min-height: 18px;
+  padding-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tb.loi {
+  color: var(--nho);
+}
+
+.tb.ok {
+  color: var(--xanh);
+}
+
+/* Nút Đăng ký: nền cam đất, chữ trắng, chiếm hết chiều rộng */
+.thedk button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--cam);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.thedk button:hover {
+  background-color: var(--cam-tham);
+}
+
+/* Dòng báo kết quả sau khi bấm Đăng ký */
+.ket-qua {
+  display: none;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background-color: #f0fdf4;
+  color: var(--xanh);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ket-qua.hien {
+  display: block;
+}
