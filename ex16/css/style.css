@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --tim: #6d28d9;
+  --tim-tham: #5b21b6;
+  --tim-nhat: #ede9fe;
+  --xam: #9ca3af;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px;
+  background: linear-gradient(160deg, #f5f3ff 0%, #ddd6fe 55%, #f5f3ff 100%);
+}
+
+/* Khung ứng dụng: rộng 600px, nền trắng, bo góc, đổ bóng */
+.ung-dung {
+  width: 600px;
+  max-width: 100%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+/* Thanh tiêu đề: nền tím đậm, chữ trắng */
+.dau-trang {
+  padding: 18px 24px;
+  background-color: var(--tim);
+  color: #ffffff;
+}
+
+.dau-trang h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dau-trang p {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.82;
+}
+
+/* Thanh nhập liệu: dùng form nên bấm Enter cũng kích hoạt thêm việc */
+.thanh-nhap {
+  display: flex;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f1edfd;
+}
+
+.o-nhap {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--tim-nhat);
+  border-radius: 8px;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.o-nhap:focus {
+  outline: none;
+  border-color: var(--tim);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.nut-them {
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--tim);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.nut-them:hover {
+  background-color: var(--tim-tham);
+}
+
+.nut-them:active {
+  transform: scale(0.96);
+}
+
+/* Danh sách công việc */
+.danh-sach {
+  list-style: none;
+  min-height: 210px;
+}
+
+/* Mỗi dòng: bấm vào dòng hoặc ô vuông để đổi trạng thái hoàn thành */
+.danh-sach li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px dashed var(--tim-nhat);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.danh-sach li:hover {
+  background-color: #faf8ff;
+}
+
+/* Ô đánh dấu vuông bo góc */
+.o-kiem {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #c4b5fd;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Dấu tích trắng bên trong ô */
+.o-kiem::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  width: 4px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+/* Trạng thái đã hoàn thành */
+li.done .o-kiem {
+  background-color: var(--tim);
+  border-color: var(--tim);
+}
+
+li.done .o-kiem::after {
+  opacity: 1;
+}
+
+.ten-viec {
+  flex: 1;
+  color: #1f2937;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+li.done .ten-viec {
+  text-decoration: line-through;
+  color: var(--xam);
+}
+
+/* Nút Xoá: nền hồng nhạt, chữ đỏ */
+.nut-xoa {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #fde2e2;
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.nut-xoa:hover {
+  background-color: #fbd0d0;
+}
+
+.nut-xoa:active {
+  transform: scale(0.94);
+}
+
+/* Chân danh sách: dòng thống kê tự cập nhật */
+.chan-trang {
+  padding: 14px 24px;
+  background-color: #faf8ff;
+  border-top: 1px solid #f1edfd;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .dau-trang h1 {
+    font-size: 19px;
+  }
+
+  .thanh-nhap,
+  .danh-sach li {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
