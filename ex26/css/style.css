@@ -1,0 +1,9 @@
+/* ============================================================
+   BÀI 26 - Form đăng ký CLB Lập trình Web (Bootstrap 6)
+   Card căn giữa | lưới row g-5 + md:col-6 | alert theme-success
+   ============================================================ */
+
+/* Khống chế bề rộng biểu mẫu, mx-auto giúp card nằm giữa trang */
+.club-card {
+  max-width: 720px;
+}
