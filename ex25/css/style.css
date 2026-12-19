@@ -1,0 +1,10 @@
+/* ============================================================
+   BÀI 25 - Trang du lịch với Navbar & Grid (Bootstrap 6)
+   Navbar lg:navbar-expand + drawer | lưới md:col-4 | card h-100
+   ============================================================ */
+
+/* Khống chế chiều cao để 3 ảnh trong hàng luôn bằng nhau */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
