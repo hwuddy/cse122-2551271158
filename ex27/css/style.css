@@ -1,0 +1,10 @@
+/* ============================================================
+   BÀI 27 - Trang sản phẩm du lịch: Card, Dialog & Accordion
+   Bootstrap 6.0.0-alpha.2 | lưới sm:col-6 lg:col-4 | row g-7
+   ============================================================ */
+
+/* Ảnh phủ kín 175px mà không bị méo tỉ lệ */
+.card-img-top {
+  height: 175px;
+  object-fit: cover;
+}
