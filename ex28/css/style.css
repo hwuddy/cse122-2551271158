@@ -1,0 +1,22 @@
+/* ===== Bai 28: Trinh anh Carousel & Tabs (Bootstrap 6) ===== */
+
+/* Gioi han khong noi dung */
+.container {
+  max-width: 900px;
+}
+
+/* Tao khoang lang gia tieu de va bo trinh chieu */
+h1 {
+  margin-block-end: 1.75rem;
+}
+
+/* Anh trinh chieu: cao co dinh, cat theo ty le khung */
+#trinh .carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Ho chu thich khong choam het chieu ngang anh */
+#trinh .carousel-item > div {
+  max-width: 90%;
+}
