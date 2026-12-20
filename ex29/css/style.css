@@ -1,0 +1,44 @@
+/* ============================================================
+   BÀI 29 - Bảng kết quả học tập & Phân trang (Bootstrap 6)
+   card.shadow-sm | table-striped + table-hover | thead data-bs-theme="dark"
+   badge theme-* | pagination justify-content-center
+   ============================================================ */
+
+/* Khống chế bề rộng bảng điểm, căn giữa card trên mọi màn hình */
+.container {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+/* Tiêu đề cột không bị xuống dòng khi bảng cuộn ngang */
+.table thead th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Cột "Điểm TB": số thẳng hàng giúp quét mắt nhanh theo cột */
+.cell-diem {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Huy hiệu trạng thái cùng chiều rộng, chữ luôn canh giữa */
+.table .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.75rem;
+}
+
+/* Ô số thứ tự hẹp và mờ hơn dữ liệu chính */
+.table tbody th {
+  width: 2.5rem;
+  color: var(--bs-secondary-fg);
+  font-weight: 400;
+}
+
+/* Giữ nút phân trang luôn vuông vức khi có/ không có lớp active */
+.pagination .page-link {
+  min-width: 2.75rem;
+  text-align: center;
+}
