@@ -1,0 +1,17 @@
+/* ============================================================
+   BÀI 30 - Bảng điều khiển quản trị Admin Dashboard (Bootstrap 6)
+   container-fluid px-0 > row g-0 min-vh-100 | aside.sidebar + main.col
+   bg-inverse / fg-white thay cho bg-dark / text-white
+   theme-* dùng chung cho btn-solid | badge | progress-bar
+   ============================================================ */
+
+/* Sidebar bề rộng cố định; lớp ngoài @layer nên quy tắc không theo tầng ở đây
+   luôn thắng tiện ích .row > * { width: 100% } mà không cần !important */
+.sidebar {
+  width: 230px;
+}
+
+/* Thanh tiến độ mảnh 6px trong thẻ chỉ số: đổi biến chiều cao của v6 */
+.progress {
+  --bs-progress-height: 6px;
+}
